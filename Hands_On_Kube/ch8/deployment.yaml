@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment # 오브젝트 종류
+metadata:
+  name: dpy-assn02 # Deployment 이름
+  labels:
+    app: assn02
+spec:
+  replicas: 1 # 희망하는 Pod 개수 (Desired State)
+  selector:
+    matchLabels:
+      app: assn02 # 어떤 Pod를 관리할지 지정 (아래 template의 label과 일치해야 함)
+  template: # 생성할 Pod의 명세서 (붕어빵 틀)
+    metadata:
+      labels:
+        app: assn02 # Pod에 붙일 라벨
+    spec:
+      containers:
+        - name: assn02
+          image: dongwook443/assn02:latest # 사용할 이미지
+          ports:
+            - containerPort: 80
